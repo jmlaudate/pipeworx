@@ -1,4 +1,4 @@
-name: Deploy website via FTP
+name: Deploy website via SFTP
 
 on:
   push:
@@ -10,27 +10,24 @@ permissions:
   contents: read
 
 concurrency:
-  group: network-solutions-ftp-deploy
+  group: network-solutions-sftp-deploy
   cancel-in-progress: false
 
 jobs:
   deploy:
-    name: Deploy to Network Solutions
+    name: Deploy to Network Solutions via SFTP
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
       - name: Deploy website files
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.6
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}
-          local-dir: ./
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/.github/**
+          sftp_only: true
+          remote_path: ${{ secrets.FTP_SERVER_DIR }}
+          local_path: ./
+          rsyncArgs: --exclude=.git --exclude=.github
