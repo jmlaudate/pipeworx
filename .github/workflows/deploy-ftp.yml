@@ -1,0 +1,34 @@
+name: Deploy website via SFTP
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: network-solutions-sftp-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to Network Solutions via SFTP
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Deploy website files
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.6
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 2222
+          sftp_only: true
+          remote_path: ${{ secrets.FTP_SERVER_DIR }}
+          local_path: ./
+          rsyncArgs: --exclude=.git --exclude=.github
