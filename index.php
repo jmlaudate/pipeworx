@@ -32,7 +32,7 @@
   "url": "https://mypipeworx.com/",
   "logo": "https://mypipeworx.com/images/logos/Logo.png",
   "image": "https://mypipeworx.com/assets/Social-Share.jpg",
-  "slogan": "Family Focused Plumbing Solutions",
+  "slogan": "Family Focused Plumbing Solution",
   "description": "At Pipeworx Plumbing Inc., we treat every job as if it were for our own home or business. As a proud, family-owned company based right here in Sanford, we take great pride in serving our community with honesty, reliability, and skill. Our team of licensed and insured plumbers is ready to handle everything from small residential repairs to large commercial projects with the same level of care and attention to detail every time. We know plumbing problems don’t always happen during regular hours, which is why we offer after-hours and weekend emergency services because your comfort and peace of mind come first. Whether you need a quick fix or a full system installation, you can count on our friendly experts to get the job done right.\nCall Pipeworx Plumbing Inc. today and experience the convenience of same-day service from a local team that truly cares.",
   "telephone": "+1-919-775-1019",
   "email": "office@mypipeworx.com",
@@ -275,7 +275,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 					
 						<span class="title-font title">
 							<strong class="title-color-1">
-								Family Focused Plumbing Solutions&nbsp;
+								Family Focused Plumbing Solution&nbsp;
 							</strong> 
 						</span>
 					
