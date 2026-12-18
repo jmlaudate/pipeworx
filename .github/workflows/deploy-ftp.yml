@@ -32,3 +32,4 @@ jobs:
           remote_path: ${{ secrets.FTP_SERVER_DIR }}
           local_path: ./
           rsyncArgs: --exclude=.git --exclude=.github
+          sftpArgs: "-oHostKeyAlgorithms=+ssh-rsa"
